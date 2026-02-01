@@ -72,8 +72,8 @@ fun SetupScreen(
     ) {
         SetupRow(
             icon = Icons.Default.Place,
-            label = "Show Location",
-            secondaryLabel = "Display the city name on the wallpaper",
+            label = stringResource(R.string.show_location),
+            secondaryLabel = stringResource(R.string.show_location_desc),
             onClick = { onToggleShowLocation(!uiState.showLocation) }
         ) {
             Switch(
@@ -140,7 +140,7 @@ fun SetupScreen(
                             text = {
                                 Text(
                                     text = when {
-                                        minutes == 1L -> "1 minute"
+                                        minutes == 1L -> stringResource(R.string.one_minute)
                                         minutes >= 60L -> stringResource(
                                             R.string.hours,
                                             minutes / 60
@@ -188,7 +188,7 @@ private fun DebugWeatherSection(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                "Debug Weather Overlay:",
+                stringResource(R.string.debug_weather_overlay),
                 color = Color.White,
                 style = MaterialTheme.typography.labelSmall
             )
@@ -207,42 +207,66 @@ private fun DebugWeatherSection(
                     onClick = { onDebugWeatherChange(null); onDebugTempChange(null) },
                     colors = buttonColors,
                     contentPadding = PaddingValues(4.dp)
-                ) { Text(if (debugWeatherCode == null) "[Auto]" else "Auto") }
+                ) {
+                    val label = stringResource(R.string.debug_auto)
+                    Text(if (debugWeatherCode == null) "[$label]" else label)
+                }
                 Button(
                     onClick = { onDebugWeatherChange(0) },
                     colors = buttonColors,
                     contentPadding = PaddingValues(4.dp)
-                ) { Text(if (debugWeatherCode == 0) "[Clear]" else "Clear") }
+                ) {
+                    val label = stringResource(R.string.debug_clear)
+                    Text(if (debugWeatherCode == 0) "[$label]" else label)
+                }
                 Button(
                     onClick = { onDebugWeatherChange(61) },
                     colors = buttonColors,
                     contentPadding = PaddingValues(4.dp)
-                ) { Text(if (debugWeatherCode == 61) "[L. Rain]" else "L. Rain") }
+                ) {
+                    val label = stringResource(R.string.debug_l_rain)
+                    Text(if (debugWeatherCode == 61) "[$label]" else label)
+                }
                 Button(
                     onClick = { onDebugWeatherChange(65) },
                     colors = buttonColors,
                     contentPadding = PaddingValues(4.dp)
-                ) { Text(if (debugWeatherCode == 65) "[H. Rain]" else "H. Rain") }
+                ) {
+                    val label = stringResource(R.string.debug_h_rain)
+                    Text(if (debugWeatherCode == 65) "[$label]" else label)
+                }
                 Button(
                     onClick = { onDebugWeatherChange(71) },
                     colors = buttonColors,
                     contentPadding = PaddingValues(4.dp)
-                ) { Text(if (debugWeatherCode == 71) "[L. Snow]" else "L. Snow") }
+                ) {
+                    val label = stringResource(R.string.debug_l_snow)
+                    Text(if (debugWeatherCode == 71) "[$label]" else label)
+                }
                 Button(
                     onClick = { onDebugWeatherChange(75) },
                     colors = buttonColors,
                     contentPadding = PaddingValues(4.dp)
-                ) { Text(if (debugWeatherCode == 75) "[H. Snow]" else "H. Snow") }
+                ) {
+                    val label = stringResource(R.string.debug_h_snow)
+                    Text(if (debugWeatherCode == 75) "[$label]" else label)
+                }
                 Button(
                     onClick = { onDebugWeatherChange(45) },
                     colors = buttonColors,
                     contentPadding = PaddingValues(4.dp)
-                ) { Text(if (debugWeatherCode == 45) "[Fog]" else "Fog") }
+                ) {
+                    val label = stringResource(R.string.debug_fog)
+                    Text(if (debugWeatherCode == 45) "[$label]" else label)
+                }
                 Button(
                     onClick = { onDebugWeatherChange(95) },
                     colors = buttonColors,
                     contentPadding = PaddingValues(4.dp)
-                ) { Text(if (debugWeatherCode == 95) "[Storm]" else "Storm") }
+                ) {
+                    val label = stringResource(R.string.debug_storm)
+                    Text(if (debugWeatherCode == 95) "[$label]" else label)
+                }
                 Button(
                     onClick = { onDebugTempChange(if (debugTemp > 0) -20.0 else 20.0) },
                     colors = buttonColors,

@@ -17,10 +17,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.smartmuseum.wallpaperapp.R
 import com.smartmuseum.wallpaperapp.domain.model.CalendarEvent
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -55,7 +57,7 @@ fun CalendarEventItem(event: CalendarEvent) {
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = if (event.isAllDay) "All Day" else startTime,
+                    text = if (event.isAllDay) stringResource(R.string.all_day) else startTime,
                     color = Color.White.copy(alpha = 0.7f),
                     fontSize = 11.sp
                 )

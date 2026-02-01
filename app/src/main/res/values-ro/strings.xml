@@ -1,18 +1,16 @@
+<?xml version="1.0" ?>
 <resources>
     <string name="app_name">Atmos</string>
     <string name="query_overcast">Peisaje înnorate</string>
     <string name="query_sunny">Peisaje însorite</string>
     <string name="query_rainy">Peisaje ploioase</string>
     <string name="query_snowy">Peisaje înzăpezite</string>
-
     <string name="stage_location">Obținere locație…</string>
     <string name="stage_weather">Preluare vreme și imagine…</string>
     <string name="stage_wallpaper">Aplicare fundal…</string>
     <string name="stage_completed">Finalizat</string>
-
     <string name="humidity_precip_format">Umiditate: %1$d%% | Precip: %2$.1fmm</string>
     <string name="initializing">Inițializare…</string>
-
     <string name="condition_clear">Cer senin</string>
     <string name="condition_cloudy">Înnorat</string>
     <string name="condition_fog">Ceață</string>
@@ -27,13 +25,79 @@
     <string name="condition_thunderstorm">Furtună</string>
     <string name="condition_thunderstorm_hail">Furtună cu grindină</string>
     <string name="condition_unknown">Necunoscut</string>
-
     <string name="unit_c">°C</string>
     <string name="unit_f">°F</string>
-
-
     <string name="tab_setup">Configurare</string>
     <string name="enable_calendar">Sincronizare Calendar</string>
     <string name="use_location_wallpapers">Folosește locația pentru fundal</string>
     <string name="todays_schedule">Programul de azi</string>
+    <string name="query_night_sky">nebuloasa stelelor cerului nocturn</string>
+    <string name="moon_phase_new_moon">lună nouă</string>
+    <string name="moon_phase_waxing_crescent">semiluna crescantă</string>
+    <string name="moon_phase_first_quarter">primul sfert de lună</string>
+    <string name="moon_phase_waxing_gibbous">lună gibosă în creștere</string>
+    <string name="moon_phase_full_moon">lună plină</string>
+    <string name="moon_phase_waning_gibbous">lună gibosă în scădere</string>
+    <string name="moon_phase_last_quarter">ultimul sfert de lună</string>
+    <string name="moon_phase_waning_crescent">semiluna în descreștere</string>
+    <string name="dynamic_wallpaper">Tapet dinamic</string>
+    <string name="tab_wallpaper">Tapet</string>
+    <string name="refresh_period">Perioada de reîmprospătare</string>
+    <string name="hours">%1$d ore</string>
+    <string name="minutes">%1$d minute</string>
+    <string name="atmos_wallpaper_updates">Actualizări de fundal Atmos</string>
+    <string name="updating_weather">Se actualizează condițiile meteo...</string>
+    <string name="run">RUN</string>
+    <string name="dynamic_wallpaper_desc">Cu fiecare reîmprospătare a vremii, de asemenea, schimbă imaginea de fundal într-o imagine aleatorie inspirată de vreme de la un furnizor</string>
+    <string name="calendar_sync_desc">Sincronizează Google Calendar și îl arată pe tapet</string>
+    <string name="refresh_period_desc">Perioada dintre sincronizările prognozei meteo</string>
+    <string name="location_usage_desc">Determină locația dvs. actuală pentru a oferi vreme exactă și imagini localizate</string>
+    <string name="temp_unit_desc">Alegeți între Celsius și Fahrenheit pentru afișarea temperaturii</string>
+    <string name="widget_current_conditions">Vremea curentă</string>
+    <string name="widget_forecast">Prognoza meteo</string>
+    <string name="widget_current_desc">Afișează temperatura actuală, condițiile, precipitațiile și viteza vântului</string>
+    <string name="widget_forecast_desc">Afișează prognoza meteo pe 6 ore cu temperaturi și pictograme</string>
+    <string name="widget_loading">Încărcare…</string>
+    <string name="settings">Setări</string>
+    <string name="back">Spate</string>
+    <string name="set_location">Setați locația</string>
+    <string name="manual_location_prompt">Nu am putut obține locația dvs. automată. Vă rugăm să introduceți numele orașului dvs.:</string>
+    <string name="location_example">de ex. Londra, Marea Britanie</string>
+    <string name="cancel">Anula</string>
+    <string name="set">SET</string>
+    <string name="manual_location">Localizare manuală</string>
+    <string name="manual_location_desc">Ignorați locația actuală cu un anumit oraș</string>
+    <string name="show_temperature">Arată temperatura</string>
+    <string name="show_temperature_desc">Afișează temperatura și condițiile curente</string>
+    <string name="temperature_unit">Unitate de temperatură</string>
+    <string name="show_forecast">Arată Prognoza</string>
+    <string name="show_forecast_desc">Afișați banda de prognoză orară</string>
+    <string name="precise_sun_transitions">Tranziții precise ale soarelui</string>
+    <string name="precise_sun_transitions_desc">Utilizați crepuscul astronomic și civil pentru întrebările de fundal</string>
+    <string name="use_gps_location">Utilizați locația GPS</string>
+    <string name="use_gps_location_desc">Utilizați GPS-ul dispozitivului pentru localizarea automată</string>
+    <string name="show_location_name">Afișați numele locației</string>
+    <string name="show_location_name_desc">Afișați numele orașului pe tapet</string>
+    <string name="show_location">Afișează locația</string>
+    <string name="show_location_desc">Afișați numele orașului pe tapet</string>
+    <string name="debug_weather_overlay">Depanați suprapunerea meteo:</string>
+    <string name="one_minute">1 minut</string>
+    <string name="event_format">%1$s - %2$s</string>
+    <string name="temp_format">%1$d°</string>
+    <string name="last_refresh_format">Ultima reîmprospătare: %1$s</string>
+    <string name="updating_wallpaper_info">Se actualizează informațiile de fundal...</string>
+    <string name="getting_weather_calendar">Se obțin date despre vreme și calendar...</string>
+    <string name="setting_wallpaper">Se setează imaginea de fundal...</string>
+    <string name="all_day">Toată ziua</string>
+    <string name="manual_location_desc_tv">Ignorați locația automată cu un anumit oraș</string>
+    <string name="precise_sun_transitions_desc_tv">Utilizați perioadele crepusculare pentru interogări de imagine de fundal</string>
+    <string name="debug_auto">Auto</string>
+    <string name="debug_clear">Clar</string>
+    <string name="debug_l_rain">L. Ploaie</string>
+    <string name="debug_h_rain">H. Ploaie</string>
+    <string name="debug_l_snow">L. Zăpadă</string>
+    <string name="debug_h_snow">H. Zăpadă</string>
+    <string name="debug_fog">Ceaţă</string>
+    <string name="debug_storm">Furtună</string>
+    <string name="ellipsis">...</string>
 </resources>

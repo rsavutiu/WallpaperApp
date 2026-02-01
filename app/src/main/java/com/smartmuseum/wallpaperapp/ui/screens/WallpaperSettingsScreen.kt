@@ -61,8 +61,8 @@ fun WallpaperSettingsScreen(
 
         SetupRow(
             icon = Icons.Default.EditLocation,
-            label = "Manual Location",
-            secondaryLabel = "Override current location with a specific city",
+            label = stringResource(R.string.manual_location),
+            secondaryLabel = stringResource(R.string.manual_location_desc),
             onClick = onChooseManualLocation
         ) {
             Button(
@@ -73,14 +73,14 @@ fun WallpaperSettingsScreen(
                     contentColor = Color.White
                 )
             ) {
-                Text("SET", fontSize = 12.sp)
+                Text(stringResource(R.string.set), fontSize = 12.sp)
             }
         }
 
         SetupRow(
             icon = Icons.Default.DeviceThermostat,
-            label = "Show Temperature",
-            secondaryLabel = "Display the current temperature and conditions",
+            label = stringResource(R.string.show_temperature),
+            secondaryLabel = stringResource(R.string.show_temperature_desc),
             onClick = { onToggleShowTemperature(!uiState.showTemperature) }
         ) {
             Switch(
@@ -92,7 +92,7 @@ fun WallpaperSettingsScreen(
         // Temperature Unit Row
         SetupRow(
             icon = Icons.Default.Thermostat,
-            label = "Temperature Unit",
+            label = stringResource(R.string.temperature_unit),
             secondaryLabel = stringResource(R.string.temp_unit_desc),
             onClick = onToggleTemperatureUnit
         ) {
@@ -113,8 +113,8 @@ fun WallpaperSettingsScreen(
 
         SetupRow(
             icon = Icons.AutoMirrored.Filled.ListAlt,
-            label = "Show Forecast",
-            secondaryLabel = "Display the hourly forecast strip",
+            label = stringResource(R.string.show_forecast),
+            secondaryLabel = stringResource(R.string.show_forecast_desc),
             onClick = { onToggleShowForecast(!uiState.showForecast) }
         ) {
             Switch(
@@ -125,8 +125,8 @@ fun WallpaperSettingsScreen(
 
         SetupRow(
             icon = Icons.Default.Brightness4,
-            label = "Precise Sun Transitions",
-            secondaryLabel = "Use astronomical and civil twilight for wallpaper queries",
+            label = stringResource(R.string.precise_sun_transitions),
+            secondaryLabel = stringResource(R.string.precise_sun_transitions_desc),
             onClick = { onToggleShowSunTransitions() }
         ) {
             Switch(

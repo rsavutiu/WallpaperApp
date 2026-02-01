@@ -192,7 +192,7 @@ fun MainApp(
                                         contentDescription = null
                                     )
                                 },
-                                label = { Text("Settings") },
+                            label = { Text(stringResource(R.string.settings)) },
                                 colors = NavigationBarItemDefaults.colors(
                                     selectedIconColor = Color.White,
                                     selectedTextColor = Color.White,
@@ -239,7 +239,7 @@ fun MainApp(
                         ) {
                             Icon(
                                 Icons.Default.Settings,
-                                contentDescription = "Settings",
+                                contentDescription = stringResource(R.string.settings),
                                 tint = Color.White
                             )
                         }
