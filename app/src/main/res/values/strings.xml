@@ -59,4 +59,11 @@
     <string name="refresh_period_desc">Period between weather forecast synchronisations</string>
     <string name="location_usage_desc">Determines your current location to provide accurate weather and localized imagery</string>
     <string name="temp_unit_desc">Choose between Celsius and Fahrenheit for temperature display</string>
+
+    <!-- Widget strings -->
+    <string name="widget_current_conditions">Current Weather</string>
+    <string name="widget_forecast">Weather Forecast</string>
+    <string name="widget_current_desc">Shows current temperature, conditions, precipitation, and wind speed</string>
+    <string name="widget_forecast_desc">Shows 6-hour weather forecast with temperatures and icons</string>
+    <string name="widget_loading">Loading…</string>
 </resources>

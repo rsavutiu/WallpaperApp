@@ -41,6 +41,7 @@ class GetWeatherUseCase @Inject constructor(
                 rain = current.rain,
                 showers = current.showers,
                 cloudCover = current.cloud_cover,
+                windSpeed = current.wind_speed_10m,
                 sunrise = sunData.sunrise,
                 sunset = sunData.sunset
             )

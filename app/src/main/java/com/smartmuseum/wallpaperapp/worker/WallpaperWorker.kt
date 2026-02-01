@@ -5,6 +5,7 @@ import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.google.gson.Gson
 import com.smartmuseum.wallpaperapp.R
 import com.smartmuseum.wallpaperapp.data.Log
 import com.smartmuseum.wallpaperapp.domain.location.LocationTracker
@@ -12,6 +13,7 @@ import com.smartmuseum.wallpaperapp.domain.repository.CalendarRepository
 import com.smartmuseum.wallpaperapp.domain.repository.UserPreferencesRepository
 import com.smartmuseum.wallpaperapp.domain.usecase.GetAtmosImageUseCase
 import com.smartmuseum.wallpaperapp.domain.usecase.UpdateWallpaperUseCase
+import com.smartmuseum.wallpaperapp.widget.WidgetUpdateHelper
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.first
@@ -58,7 +60,7 @@ class WallpaperWorker @AssistedInject constructor(
         setProgress(workDataOf(PROGRESS_KEY to context.getString(R.string.stage_weather)))
 
         val atmosImageResult = getAtmosImageUseCase(targetLocation.first, targetLocation.second)
-        
+
         return atmosImageResult.fold(
             onSuccess = { atmosImage ->
                 setProgress(workDataOf(PROGRESS_KEY to context.getString(R.string.stage_wallpaper)))
@@ -68,11 +70,24 @@ class WallpaperWorker @AssistedInject constructor(
                     calendarRepository.getTodaysEvents()
                 } else null
 
-                val finalAtmosImage = atmosImage.copy(calendarEvents = events)
+                val isCelsius = userPreferencesRepository.isCelsius.first()
+                val finalAtmosImage = atmosImage.copy(
+                    calendarEvents = events,
+                )
 
                 val success = updateWallpaperUseCase(finalAtmosImage)
                 if (success) {
                     setProgress(workDataOf(PROGRESS_KEY to context.getString(R.string.stage_completed)))
+
+                    // Save data for widgets
+                    val widgetPrefs =
+                        context.getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
+                    val json = Gson().toJson(finalAtmosImage)
+                    widgetPrefs.edit().putString("atmos_image", json).apply()
+                    widgetPrefs.edit().putBoolean("is_celsius", isCelsius).apply()
+
+                    // Update home screen widgets with fresh weather data
+                    WidgetUpdateHelper.updateAllWidgets(context)
                     Result.success()
                 } else {
                     Result.retry()

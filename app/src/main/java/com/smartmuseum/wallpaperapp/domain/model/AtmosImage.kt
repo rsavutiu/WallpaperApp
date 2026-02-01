@@ -14,7 +14,8 @@ data class AtmosImage(
     val metadata: Map<String, String> = emptyMap(),
     val weather: WeatherData? = null,
     val calendarEvents: List<CalendarEvent>? = null,
-    val sunData: SunData? = null
+    val sunData: SunData? = null,
+    val isCelsius: Boolean = true  // Temperature unit preference for widgets
 )
 
 @Serializable
@@ -30,6 +31,7 @@ data class WeatherData(
     val rain: Double,
     val showers: Double,
     val cloudCover: Int,
+    val windSpeed: Double = 0.0, // km/h
     val sunrise: Long = 0L, // Epoch millis
     val sunset: Long = 0L   // Epoch millis
 )

@@ -12,6 +12,7 @@
     <uses-permission android:name="android.permission.READ_CALENDAR" />
     <uses-permission android:name="android.permission.WRITE_CALENDAR" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.BIND_REMOTEVIEWS" />
 
     <uses-feature
         android:name="android.hardware.location.gps"
@@ -97,6 +98,36 @@
                 android:value="androidx.startup"
                 tools:node="remove" />
         </provider>
+
+        <!-- Current Conditions Widget (2x2) -->
+        <receiver
+            android:name=".widget.CurrentConditionsWidget"
+            android:exported="true"
+            android:label="@string/widget_current_conditions">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_current_conditions_info" />
+        </receiver>
+
+        <!-- Forecast Widget (4x2) -->
+        <receiver
+            android:name=".widget.ForecastWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_forecast">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_forecast_info" />
+        </receiver>
+
+        <service
+            android:name=".widget.ForecastWidgetService"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
 
     </application>
 

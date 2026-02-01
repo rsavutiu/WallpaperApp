@@ -627,11 +627,15 @@ class MainViewModel @Inject constructor(
 
                 val success = updateWallpaperUseCase(finalImage)
                 if (success) {
+                    // Mark that user manually selected this image - prevents auto-refresh from replacing it
+                    userPreferencesRepository.setImageManuallySelected(true)
                     refreshData()
                 }
             } catch (e: Exception) {
                 val success = updateWallpaperUseCase(atmosImage)
                 if (success) {
+                    // Mark that user manually selected this image
+                    userPreferencesRepository.setImageManuallySelected(true)
                     refreshData()
                 }
             } finally {

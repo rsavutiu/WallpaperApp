@@ -43,4 +43,8 @@ interface UserPreferencesRepository {
 
     val forcedTemperature: Flow<Double?>
     suspend fun setForcedTemperature(temp: Double?)
+
+    // Manual image selection lock - prevents auto-refresh from replacing user's selected image
+    val isImageManuallySelected: Flow<Boolean>
+    suspend fun setImageManuallySelected(selected: Boolean)
 }

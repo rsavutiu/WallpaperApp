@@ -40,6 +40,7 @@ class DataStoreUserPreferencesRepository @Inject constructor(
         val SHOW_FORECAST = booleanPreferencesKey("show_forecast")
         val FORCED_WEATHER_CODE = intPreferencesKey("forced_weather_code")
         val FORCED_TEMPERATURE = doublePreferencesKey("forced_temperature")
+        val IS_IMAGE_MANUALLY_SELECTED = booleanPreferencesKey("is_image_manually_selected")
     }
 
     override val isCelsius: Flow<Boolean> = context.dataStore.data.map { preferences ->
@@ -178,6 +179,16 @@ class DataStoreUserPreferencesRepository @Inject constructor(
         context.dataStore.edit { preferences ->
             if (temp == null) preferences.remove(PreferencesKeys.FORCED_TEMPERATURE)
             else preferences[PreferencesKeys.FORCED_TEMPERATURE] = temp
+        }
+    }
+
+    override val isImageManuallySelected: Flow<Boolean> = context.dataStore.data.map { preferences ->
+        preferences[PreferencesKeys.IS_IMAGE_MANUALLY_SELECTED] ?: false
+    }
+
+    override suspend fun setImageManuallySelected(selected: Boolean) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.IS_IMAGE_MANUALLY_SELECTED] = selected
         }
     }
 }

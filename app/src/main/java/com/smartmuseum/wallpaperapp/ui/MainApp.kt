@@ -27,6 +27,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -155,7 +156,14 @@ fun MainApp(
                                         contentDescription = null
                                     )
                                 },
-                                label = { Text(stringResource(R.string.tab_wallpaper)) }
+                                label = { Text(stringResource(R.string.tab_wallpaper)) },
+                                colors = NavigationBarItemDefaults.colors(
+                                    selectedIconColor = Color.White,
+                                    selectedTextColor = Color.White,
+                                    unselectedIconColor = Color.White.copy(alpha = 0.7f),
+                                    unselectedTextColor = Color.White.copy(alpha = 0.7f),
+                                    indicatorColor = Color.White.copy(alpha = 0.2f)
+                                )
                             )
                             NavigationBarItem(
                                 selected = selectedTab == 1,
@@ -166,7 +174,14 @@ fun MainApp(
                                         contentDescription = null
                                     )
                                 },
-                                label = { Text(stringResource(R.string.tab_setup)) }
+                                label = { Text(stringResource(R.string.tab_setup)) },
+                                colors = NavigationBarItemDefaults.colors(
+                                    selectedIconColor = Color.White,
+                                    selectedTextColor = Color.White,
+                                    unselectedIconColor = Color.White.copy(alpha = 0.7f),
+                                    unselectedTextColor = Color.White.copy(alpha = 0.7f),
+                                    indicatorColor = Color.White.copy(alpha = 0.2f)
+                                )
                             )
                             NavigationBarItem(
                                 selected = selectedTab == 2,
@@ -177,7 +192,14 @@ fun MainApp(
                                         contentDescription = null
                                     )
                                 },
-                                label = { Text("Settings") }
+                                label = { Text("Settings") },
+                                colors = NavigationBarItemDefaults.colors(
+                                    selectedIconColor = Color.White,
+                                    selectedTextColor = Color.White,
+                                    unselectedIconColor = Color.White.copy(alpha = 0.7f),
+                                    unselectedTextColor = Color.White.copy(alpha = 0.7f),
+                                    indicatorColor = Color.White.copy(alpha = 0.2f)
+                                )
                             )
                         }
                     }

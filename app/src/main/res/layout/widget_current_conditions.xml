@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/widget_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="12dp">
+    <TextView
+        android:id="@+id/temperature"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginStart="8dp"
+        android:textColor="@android:color/white"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        tools:drawableStart="@drawable/ic_sunny"
+        tools:text="23°" />
+
+    <TextView
+        android:id="@+id/condition"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:alpha="0.9"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:layout_below="@+id/temperature"
+        android:textColor="@android:color/white"
+        android:layout_centerHorizontal="true"
+        android:textSize="14sp"
+        tools:text="Clear sky" />
+
+    <TextView
+        android:id="@+id/details"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/condition"
+        android:layout_centerHorizontal="true"
+        android:alpha="0.7"
+        android:textColor="@android:color/white"
+        android:textSize="11sp"
+        tools:text="0mm | 12 km/h" />
+
+</RelativeLayout>

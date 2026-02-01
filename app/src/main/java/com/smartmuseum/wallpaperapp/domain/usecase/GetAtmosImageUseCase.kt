@@ -49,12 +49,15 @@ class GetAtmosImageUseCase @Inject constructor(
             } else null
 
             val isDynamicWallpaper = userPreferencesRepository.isDynamicWallpaperEnabled.first()
+            val isImageManuallySelected = userPreferencesRepository.isImageManuallySelected.first()
 
             // Check if we already have an image and shouldn't refresh it
             val rawFile = File(context.filesDir, RAW_IMAGE_FILE)
             val metadataFile = File(context.filesDir, METADATA_FILE)
 
-            val shouldRefresh = forceRefreshImage || isDynamicWallpaper
+            // Don't refresh if user manually selected an image, unless forced
+            // Dynamic wallpaper only triggers refresh if no manual selection is active
+            val shouldRefresh = forceRefreshImage || (isDynamicWallpaper && !isImageManuallySelected)
 
             if (!shouldRefresh && rawFile.exists() && metadataFile.exists()) {
                 try {
