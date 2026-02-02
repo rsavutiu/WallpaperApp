@@ -213,12 +213,11 @@ class WallpaperRenderer(private val context: Context) {
 
                 textPaint.textSize = height * 0.018f
                 textPaint.color = Color.LTGRAY
-                val stats = "Humidity: ${weather.humidity}% | Precip: ${
-                    String.format(
-                        "%.1f",
-                        weather.precipitation
-                    )
-                }mm"
+                val stats = context.getString(
+                    R.string.humidity_precip_format,
+                    weather.humidity,
+                    weather.precipitation
+                )
                 canvas.drawText(stats, shiftedMargin, currentY, textPaint)
                 currentY += height * 0.05f
             }
@@ -245,7 +244,12 @@ class WallpaperRenderer(private val context: Context) {
                     textPaint.textSize = height * 0.022f
                     textPaint.color = accentColor
                     textPaint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-                    canvas.drawText("TODAY'S SCHEDULE", shiftedMargin, currentY, textPaint)
+                    canvas.drawText(
+                        context.getString(R.string.todays_schedule).uppercase(),
+                        shiftedMargin,
+                        currentY,
+                        textPaint
+                    )
                     currentY += height * 0.03f
 
                     textPaint.typeface = Typeface.DEFAULT
@@ -257,8 +261,13 @@ class WallpaperRenderer(private val context: Context) {
                             Locale.getDefault()
                         ).format(Date(event.startTime))
                         val title =
-                            if (event.title.length > 30) event.title.take(27) + "..." else event.title
-                        canvas.drawText("$time - $title", shiftedMargin, currentY, textPaint)
+                            if (event.title.length > 30) event.title.take(27) + context.getString(R.string.ellipsis) else event.title
+                        canvas.drawText(
+                            context.getString(R.string.event_format, time, title),
+                            shiftedMargin,
+                            currentY,
+                            textPaint
+                        )
                         currentY += height * 0.022f
                     }
                 }
@@ -282,7 +291,10 @@ class WallpaperRenderer(private val context: Context) {
             // DEBUG ONLY: Show last refresh time
             if (BuildConfig.DEBUG) {
                 val sdf = SimpleDateFormat("HH:mm:ss", Locale.getDefault())
-                val timeStr = "Last Refresh: ${sdf.format(Date(lastUpdateTimestamp))}"
+                val timeStr = context.getString(
+                    R.string.last_refresh_format,
+                    sdf.format(Date(lastUpdateTimestamp))
+                )
                 textPaint.color = Color.RED
                 canvas.drawText(
                     timeStr,
@@ -326,7 +338,12 @@ class WallpaperRenderer(private val context: Context) {
                 Color.WHITE
             )
             val temp = if (isCelsius) forecast.temp else (forecast.temp * 9 / 5) + 32
-            canvas.drawText("${temp.toInt()}°", curX, y + (screenHeight * 0.05f), paint)
+            canvas.drawText(
+                context.getString(R.string.temp_format, temp.toInt()),
+                curX,
+                y + (screenHeight * 0.05f),
+                paint
+            )
         }
     }
 

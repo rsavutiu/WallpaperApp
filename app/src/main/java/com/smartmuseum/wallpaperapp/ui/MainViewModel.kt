@@ -485,7 +485,7 @@ class MainViewModel @Inject constructor(
             _uiState.update {
                 it.copy(
                 isLoading = true,
-                loadingMessage = "Updating wallpaper info..."
+                loadingMessage = application.getString(R.string.updating_wallpaper_info)
                 )
             }
 
@@ -561,7 +561,7 @@ class MainViewModel @Inject constructor(
             _uiState.update {
                 it.copy(
                 isLoading = true,
-                loadingMessage = "$currentProvider: Getting weather and calendar data..."
+                loadingMessage = "$currentProvider: ${application.getString(R.string.getting_weather_calendar)}"
                 )
             }
 
@@ -622,7 +622,7 @@ class MainViewModel @Inject constructor(
                 )
 
                 _uiState.update {
-                    it.copy(loadingMessage = "$currentProvider: Setting wallpaper...")
+                    it.copy(loadingMessage = "$currentProvider: ${application.getString(R.string.setting_wallpaper)}")
                 }
 
                 val success = updateWallpaperUseCase(finalImage)

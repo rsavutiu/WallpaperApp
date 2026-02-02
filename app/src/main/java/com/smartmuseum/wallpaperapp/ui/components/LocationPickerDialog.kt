@@ -21,7 +21,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.smartmuseum.wallpaperapp.R
 import com.smartmuseum.wallpaperapp.domain.usecase.LocationResult
 
 @Composable
@@ -36,10 +38,10 @@ fun LocationPickerDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Set Location") },
+        title = { Text(stringResource(R.string.set_location)) },
         text = {
             Column {
-                Text("We couldn't get your automatic location. Please type your city name:")
+                Text(stringResource(R.string.manual_location_prompt))
                 Spacer(modifier = Modifier.height(8.dp))
                 TextField(
                     value = query,
@@ -48,7 +50,7 @@ fun LocationPickerDialog(
                         if (it.length > 2) onSearch(it)
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text("e.g. London, UK") },
+                    placeholder = { Text(stringResource(R.string.location_example)) },
                     singleLine = true
                 )
 
@@ -73,7 +75,7 @@ fun LocationPickerDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
         }
     )
 }

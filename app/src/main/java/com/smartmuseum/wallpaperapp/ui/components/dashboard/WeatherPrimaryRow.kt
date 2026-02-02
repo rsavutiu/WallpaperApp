@@ -48,7 +48,7 @@ fun WeatherPrimaryRow(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "${displayTemp.toInt()}$unitLabel",
+                text = stringResource(R.string.temp_format, displayTemp.toInt()) + unitLabel,
                 fontSize = 56.sp,
                 color = Color.White,
                 fontWeight = FontWeight.Bold

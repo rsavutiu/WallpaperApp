@@ -1,18 +1,16 @@
+<?xml version="1.0" ?>
 <resources>
     <string name="app_name">Atmos</string>
     <string name="query_overcast">Zachmurzone krajobrazy</string>
     <string name="query_sunny">Słoneczne krajobrazy</string>
     <string name="query_rainy">Deszczowe krajobrazy</string>
     <string name="query_snowy">Śnieżne krajobrazy</string>
-
     <string name="stage_location">Pobieranie lokalizacji…</string>
     <string name="stage_weather">Pobieranie pogody i obrazu…</string>
     <string name="stage_wallpaper">Stosowanie tapety…</string>
     <string name="stage_completed">Zakończono</string>
-
     <string name="humidity_precip_format">Wilgotność: %1$d%% | Opady: %2$.1fmm</string>
     <string name="initializing">Inicjalizacja…</string>
-
     <string name="condition_clear">Czyste niebo</string>
     <string name="condition_cloudy">Pochmurno</string>
     <string name="condition_fog">Mgła</string>
@@ -27,12 +25,79 @@
     <string name="condition_thunderstorm">Burza</string>
     <string name="condition_thunderstorm_hail">Burza z gradem</string>
     <string name="condition_unknown">Nieznany</string>
-
     <string name="unit_c">°C</string>
     <string name="unit_f">°F</string>
-
-
     <string name="tab_setup">Konfiguracja</string>
     <string name="enable_calendar">Synchronizacja Kalendarza</string>
     <string name="use_location_wallpapers">Użyj lokalizacji dla tapet</string>
+    <string name="query_night_sky">mgławica gwiazd nocnego nieba</string>
+    <string name="moon_phase_new_moon">nówy księżyc</string>
+    <string name="moon_phase_waxing_crescent">przybywający sierp księżyca</string>
+    <string name="moon_phase_first_quarter">pierwsza kwadra księżyca</string>
+    <string name="moon_phase_waxing_gibbous">przybywający, olbrzymi księżyc</string>
+    <string name="moon_phase_full_moon">pełnia księżyca</string>
+    <string name="moon_phase_waning_gibbous">ubywający, garbaty księżyc</string>
+    <string name="moon_phase_last_quarter">ostatnia kwadra księżyca</string>
+    <string name="moon_phase_waning_crescent">ubywający sierp księżyca</string>
+    <string name="dynamic_wallpaper">Dynamiczna tapeta</string>
+    <string name="tab_wallpaper">Tapeta</string>
+    <string name="todays_schedule">Dzisiejszy harmonogram</string>
+    <string name="refresh_period">Okres odświeżania</string>
+    <string name="hours">%1$d godz</string>
+    <string name="minutes">%1$d minut</string>
+    <string name="atmos_wallpaper_updates">Aktualizacje tapet Atmos</string>
+    <string name="updating_weather">Aktualizuję warunki pogodowe...</string>
+    <string name="run">URUCHOMIĆ</string>
+    <string name="dynamic_wallpaper_desc">Przy każdym odświeżeniu pogody zmienia również tapetę na losowy obraz inspirowany pogodą od dostawcy</string>
+    <string name="calendar_sync_desc">Synchronizuje Kalendarz Google i wyświetla go na tapecie</string>
+    <string name="refresh_period_desc">Okres pomiędzy synchronizacjami prognoz pogody</string>
+    <string name="location_usage_desc">Określa Twoją aktualną lokalizację, aby zapewnić dokładną pogodę i zlokalizowane zdjęcia</string>
+    <string name="temp_unit_desc">Wybierz pomiędzy stopniami Celsjusza i Fahrenheita do wyświetlania temperatury</string>
+    <string name="widget_current_conditions">Aktualna pogoda</string>
+    <string name="widget_forecast">Prognoza pogody</string>
+    <string name="widget_current_desc">Pokazuje aktualną temperaturę, warunki, opady i prędkość wiatru</string>
+    <string name="widget_forecast_desc">Pokazuje 6-godzinną prognozę pogody z temperaturami i ikonami</string>
+    <string name="widget_loading">Załadunek…</string>
+    <string name="settings">Ustawienia</string>
+    <string name="back">Z powrotem</string>
+    <string name="set_location">Ustaw lokalizację</string>
+    <string name="manual_location_prompt">Nie udało nam się uzyskać Twojej automatycznej lokalizacji. Proszę wpisać nazwę swojego miasta:</string>
+    <string name="location_example">np. Londyn, Wielka Brytania</string>
+    <string name="cancel">Anulować</string>
+    <string name="set">USTAWIĆ</string>
+    <string name="manual_location">Ręczna lokalizacja</string>
+    <string name="manual_location_desc">Zastąp bieżącą lokalizację określonym miastem</string>
+    <string name="show_temperature">Pokaż temperaturę</string>
+    <string name="show_temperature_desc">Wyświetl aktualną temperaturę i warunki</string>
+    <string name="temperature_unit">Jednostka temperatury</string>
+    <string name="show_forecast">Pokaż prognozę</string>
+    <string name="show_forecast_desc">Wyświetl pasek prognozy godzinowej</string>
+    <string name="precise_sun_transitions">Precyzyjne przejścia słońca</string>
+    <string name="precise_sun_transitions_desc">Do zapytań o tapety użyj zmierzchu astronomicznego i cywilnego</string>
+    <string name="use_gps_location">Użyj lokalizacji GPS</string>
+    <string name="use_gps_location_desc">Użyj GPS urządzenia do automatycznej lokalizacji</string>
+    <string name="show_location_name">Pokaż nazwę lokalizacji</string>
+    <string name="show_location_name_desc">Wyświetl nazwę miasta na tapecie</string>
+    <string name="show_location">Pokaż lokalizację</string>
+    <string name="show_location_desc">Wyświetl nazwę miasta na tapecie</string>
+    <string name="debug_weather_overlay">Debuguj nakładkę pogody:</string>
+    <string name="one_minute">1 minuta</string>
+    <string name="event_format">%1$s - %2$s</string>
+    <string name="temp_format">%1$d°</string>
+    <string name="last_refresh_format">Ostatnie odświeżenie: %1$s</string>
+    <string name="updating_wallpaper_info">Aktualizowanie informacji o tapecie...</string>
+    <string name="getting_weather_calendar">Pobieranie danych o pogodzie i kalendarzu...</string>
+    <string name="setting_wallpaper">Ustawianie tapety...</string>
+    <string name="all_day">Cały dzień</string>
+    <string name="manual_location_desc_tv">Zastąp automatyczną lokalizację określonym miastem</string>
+    <string name="precise_sun_transitions_desc_tv">W przypadku zapytań o tapetę używaj okresów zmierzchu</string>
+    <string name="debug_auto">Automatyczny</string>
+    <string name="debug_clear">Jasne</string>
+    <string name="debug_l_rain">L. Deszcz</string>
+    <string name="debug_h_rain">H. Deszcz</string>
+    <string name="debug_l_snow">L. Śnieg</string>
+    <string name="debug_h_snow">H. Śnieg</string>
+    <string name="debug_fog">Mgła</string>
+    <string name="debug_storm">Burza</string>
+    <string name="ellipsis">...</string>
 </resources>

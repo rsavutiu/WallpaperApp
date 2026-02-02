@@ -87,13 +87,13 @@ fun TvSettingsScreen(
                 IconButton(onClick = onDismiss) {
                     Icon(
                         Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Back",
+                        contentDescription = stringResource(R.string.back),
                         tint = Color.White
                     )
                 }
                 Spacer(Modifier.width(16.dp))
                 Text(
-                    "Settings",
+                    stringResource(R.string.settings),
                     style = MaterialTheme.typography.headlineMedium,
                     color = Color.White
                 )
@@ -103,17 +103,17 @@ fun TvSettingsScreen(
 
             SetupRow(
                 icon = Icons.Default.EditLocation,
-                label = "Manual Location",
-                secondaryLabel = "Override automatic location with a specific city",
+                label = stringResource(R.string.manual_location),
+                secondaryLabel = stringResource(R.string.manual_location_desc_tv),
                 onClick = onChooseManualLocation
             ) {
-                Button(onClick = onChooseManualLocation) { Text("SET") }
+                Button(onClick = onChooseManualLocation) { Text(stringResource(R.string.set)) }
             }
 
             SetupRow(
                 icon = Icons.Default.Place,
-                label = "Use GPS Location",
-                secondaryLabel = "Use device\'s GPS for automatic location",
+                label = stringResource(R.string.use_gps_location),
+                secondaryLabel = stringResource(R.string.use_gps_location_desc),
                 onClick = toggleUseLocation
             ) {
                 Switch(checked = uiState.useLocation, onCheckedChange = { toggleUseLocation() })
@@ -121,8 +121,8 @@ fun TvSettingsScreen(
 
             SetupRow(
                 icon = Icons.Default.Visibility,
-                label = "Show Location Name",
-                secondaryLabel = "Display the city name on the wallpaper",
+                label = stringResource(R.string.show_location_name),
+                secondaryLabel = stringResource(R.string.show_location_name_desc),
                 onClick = { onToggleShowLocation(!uiState.showLocation) }
             ) {
                 Switch(checked = uiState.showLocation, onCheckedChange = onToggleShowLocation)
@@ -130,8 +130,8 @@ fun TvSettingsScreen(
 
             SetupRow(
                 icon = Icons.Default.DeviceThermostat,
-                label = "Show Temperature",
-                secondaryLabel = "Display the current temperature and conditions",
+                label = stringResource(R.string.show_temperature),
+                secondaryLabel = stringResource(R.string.show_temperature_desc),
                 onClick = { onToggleShowTemperature(!uiState.showTemperature) }
             ) {
                 Switch(checked = uiState.showTemperature, onCheckedChange = onToggleShowTemperature)
@@ -139,7 +139,7 @@ fun TvSettingsScreen(
 
             SetupRow(
                 icon = Icons.Default.Thermostat,
-                label = "Temperature Unit",
+                label = stringResource(R.string.temperature_unit),
                 secondaryLabel = stringResource(R.string.temp_unit_desc),
                 onClick = onToggleTemperatureUnit
             ) {
@@ -153,8 +153,8 @@ fun TvSettingsScreen(
 
             SetupRow(
                 icon = Icons.AutoMirrored.Filled.ListAlt,
-                label = "Show Forecast",
-                secondaryLabel = "Display the hourly forecast strip",
+                label = stringResource(R.string.show_forecast),
+                secondaryLabel = stringResource(R.string.show_forecast_desc),
                 onClick = { onToggleShowForecast(!uiState.showForecast) }
             ) {
                 Switch(checked = uiState.showForecast, onCheckedChange = onToggleShowForecast)
@@ -183,8 +183,8 @@ fun TvSettingsScreen(
 
             SetupRow(
                 icon = Icons.Default.Brightness4,
-                label = "Precise Sun Transitions",
-                secondaryLabel = "Use twilight periods for wallpaper queries",
+                label = stringResource(R.string.precise_sun_transitions),
+                secondaryLabel = stringResource(R.string.precise_sun_transitions_desc_tv),
                 onClick = { onToggleShowSunTransitions() }
             ) {
                 Switch(
@@ -213,7 +213,7 @@ fun TvSettingsScreen(
                                 text = {
                                     Text(
                                         when {
-                                            minutes == 1L -> "1 minute"
+                                            minutes == 1L -> stringResource(R.string.one_minute)
                                             minutes >= 60L -> stringResource(
                                                 R.string.hours,
                                                 minutes / 60
