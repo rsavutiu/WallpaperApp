@@ -21,7 +21,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.smartmuseum.wallpaperapp.R
+import com.smartmuseum.wallpaperapp.domain.model.HourlyForecast
 import com.smartmuseum.wallpaperapp.domain.model.WeatherData
+import kotlinx.collections.immutable.toPersistentList
 
 @Composable
 fun WeatherPrimaryRow(
@@ -48,7 +50,7 @@ fun WeatherPrimaryRow(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = stringResource(R.string.temp_format, displayTemp.toInt()) + unitLabel,
+                text = displayTemp.toInt().toString() + unitLabel,
                 fontSize = 56.sp,
                 color = Color.White,
                 fontWeight = FontWeight.Bold
@@ -85,7 +87,7 @@ private fun WeatherPrimaryRowPreview() {
             isDay = true,
             humidity = 40,
             precipitation = 0.0,
-            hourlyForecast = emptyList(),
+            hourlyForecast = emptyList<HourlyForecast>().toPersistentList(),
             snowfall = 0.0,
             rain = 0.0,
             showers = 0.0,

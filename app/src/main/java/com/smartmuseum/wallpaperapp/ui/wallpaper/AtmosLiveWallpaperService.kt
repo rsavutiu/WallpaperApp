@@ -209,6 +209,9 @@ class AtmosLiveWallpaperService : WallpaperService() {
     @Inject
     lateinit var userPreferencesRepository: UserPreferencesRepository
 
+    @Inject
+    lateinit var gson: Gson
+
     override fun onCreateEngine(): Engine {
         return AtmosEngine()
     }
@@ -359,7 +362,7 @@ class AtmosLiveWallpaperService : WallpaperService() {
 
                     if (metadataFile.exists() && metadataFile.length() > 0) {
                         val json = metadataFile.readText()
-                        atmosImage = Gson().fromJson(json, AtmosImage::class.java)
+                        atmosImage = gson.fromJson(json, AtmosImage::class.java)
                         updateWeatherShader()
                     }
 

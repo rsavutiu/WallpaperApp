@@ -1,5 +1,6 @@
 package com.smartmuseum.wallpaperapp.di
 
+import com.google.gson.Gson
 import com.smartmuseum.wallpaperapp.data.remote.NasaApi
 import com.smartmuseum.wallpaperapp.data.remote.PexelsApi
 import com.smartmuseum.wallpaperapp.data.remote.PixabayApi
@@ -32,55 +33,55 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideWeatherApi(okHttpClient: OkHttpClient): WeatherApi {
+    fun provideWeatherApi(okHttpClient: OkHttpClient, gson: Gson): WeatherApi {
         return Retrofit.Builder()
             .baseUrl(WeatherApi.BASE_URL)
             .client(okHttpClient)
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(GsonConverterFactory.create(gson))
             .build()
             .create(WeatherApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideUnsplashApi(okHttpClient: OkHttpClient): UnsplashApi {
+    fun provideUnsplashApi(okHttpClient: OkHttpClient, gson: Gson): UnsplashApi {
         return Retrofit.Builder()
             .baseUrl(UnsplashApi.BASE_URL)
             .client(okHttpClient)
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(GsonConverterFactory.create(gson))
             .build()
             .create(UnsplashApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideNasaApi(okHttpClient: OkHttpClient): NasaApi {
+    fun provideNasaApi(okHttpClient: OkHttpClient, gson: Gson): NasaApi {
         return Retrofit.Builder()
             .baseUrl(NasaApi.BASE_URL)
             .client(okHttpClient)
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(GsonConverterFactory.create(gson))
             .build()
             .create(NasaApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun providePixabayApi(okHttpClient: OkHttpClient): PixabayApi {
+    fun providePixabayApi(okHttpClient: OkHttpClient, gson: Gson): PixabayApi {
         return Retrofit.Builder()
             .baseUrl("https://pixabay.com/")
             .client(okHttpClient)
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(GsonConverterFactory.create(gson))
             .build()
             .create(PixabayApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun providePexelsApi(okHttpClient: OkHttpClient): PexelsApi {
+    fun providePexelsApi(okHttpClient: OkHttpClient, gson: Gson): PexelsApi {
         return Retrofit.Builder()
             .baseUrl("https://api.pexels.com/")
             .client(okHttpClient)
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(GsonConverterFactory.create(gson))
             .build()
             .create(PexelsApi::class.java)
     }

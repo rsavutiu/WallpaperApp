@@ -6,6 +6,7 @@ import com.smartmuseum.wallpaperapp.domain.model.HourlyForecast
 import com.smartmuseum.wallpaperapp.domain.model.WeatherData
 import com.smartmuseum.wallpaperapp.domain.repository.WallpaperRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.collections.immutable.toPersistentList
 import javax.inject.Inject
 
 class GetWeatherUseCase @Inject constructor(
@@ -36,7 +37,7 @@ class GetWeatherUseCase @Inject constructor(
                         precipitationProb = weather.hourly.precipitation_probability[index],
                         weatherCode = weather.hourly.weather_code[index]
                     )
-                }.take(12),
+                }.take(12).toPersistentList(),
                 snowfall = current.snowfall,
                 rain = current.rain,
                 showers = current.showers,

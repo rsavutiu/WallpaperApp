@@ -3,6 +3,8 @@ package com.smartmuseum.wallpaperapp.ui.components.dashboard
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import com.smartmuseum.wallpaperapp.domain.model.AtmosImage
 import com.smartmuseum.wallpaperapp.domain.model.WeatherData
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentMapOf
 
 class AtmosImagePreviewParameterProvider : PreviewParameterProvider<AtmosImage> {
     override val values = sequenceOf(
@@ -14,7 +16,7 @@ class AtmosImagePreviewParameterProvider : PreviewParameterProvider<AtmosImage> 
             locationName = "Bucegi Mountains, Romania",
             title = "Mountain Peak",
             explanation = "Dog sitting on mountain peak with slight snow",
-            metadata = mapOf(),
+            metadata = persistentMapOf(),
             weather = WeatherData(
                 currentTemp = 0.1,
                 condition = "Snowing",
@@ -22,7 +24,7 @@ class AtmosImagePreviewParameterProvider : PreviewParameterProvider<AtmosImage> 
                 isDay = true,
                 humidity = 80,
                 precipitation = 0.5,
-                hourlyForecast = listOf(),
+                hourlyForecast = persistentListOf(),
                 snowfall = 0.5,
                 rain = 0.0,
                 showers = 0.0,
@@ -30,7 +32,7 @@ class AtmosImagePreviewParameterProvider : PreviewParameterProvider<AtmosImage> 
                 sunrise = 0,
                 sunset = 0
             ),
-            calendarEvents = listOf()
+            calendarEvents = persistentListOf()
         )
     )
 }

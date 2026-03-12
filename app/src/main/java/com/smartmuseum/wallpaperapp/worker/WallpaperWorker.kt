@@ -16,6 +16,7 @@ import com.smartmuseum.wallpaperapp.domain.usecase.UpdateWallpaperUseCase
 import com.smartmuseum.wallpaperapp.widget.WidgetUpdateHelper
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
+import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.flow.first
 
 @HiltWorker
@@ -27,6 +28,7 @@ class WallpaperWorker @AssistedInject constructor(
     private val locationTracker: LocationTracker,
     private val userPreferencesRepository: UserPreferencesRepository,
     private val calendarRepository: CalendarRepository,
+    private val gson: Gson // Inject the shared Gson instance
 ) : CoroutineWorker(context, workerParams) {
 
     companion object {
@@ -72,19 +74,20 @@ class WallpaperWorker @AssistedInject constructor(
 
                 val isCelsius = userPreferencesRepository.isCelsius.first()
                 val finalAtmosImage = atmosImage.copy(
-                    calendarEvents = events,
+                    calendarEvents = events?.toPersistentList(),
                 )
 
                 val success = updateWallpaperUseCase(finalAtmosImage)
                 if (success) {
                     setProgress(workDataOf(PROGRESS_KEY to context.getString(R.string.stage_completed)))
 
-                    // Save data for widgets
+                    // Save data for widgets using the injected Gson instance
                     val widgetPrefs =
-                        context.getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
-                    val json = Gson().toJson(finalAtmosImage)
-                    widgetPrefs.edit().putString("atmos_image", json).apply()
-                    widgetPrefs.edit().putBoolean("is_celsius", isCelsius).apply()
+                        context.getSharedPreferences("widget_prefs", Context.MODE_PRIVATE).edit()
+                    val json = gson.toJson(finalAtmosImage)
+                    widgetPrefs.putString("atmos_image", json)
+                    widgetPrefs.putBoolean("is_celsius", isCelsius)
+                    widgetPrefs.apply()
 
                     // Update home screen widgets with fresh weather data
                     WidgetUpdateHelper.updateAllWidgets(context)

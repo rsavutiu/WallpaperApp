@@ -100,6 +100,8 @@
     <string name="all_day">All Day</string>
     <string name="manual_location_desc_tv">Override automatic location with a specific city</string>
     <string name="precise_sun_transitions_desc_tv">Use twilight periods for wallpaper queries</string>
+    <string name="set_live_wallpaper">Set Live Wallpaper</string>
+    <string name="set_live_wallpaper_desc_tv">Apply Atmos as your device\'s live wallpaper</string>
     <string name="ellipsis">…</string>
     <string name="debug_auto">Auto</string>
     <string name="debug_clear">Clear</string>
@@ -109,4 +111,7 @@
     <string name="debug_h_snow">H. Snow</string>
     <string name="debug_fog">Fog</string>
     <string name="debug_storm">Storm</string>
+
+    <!-- Projectivy Plugin -->
+    <string name="projectivy_plugin_uuid">a1b2c3d4-e5f6-7890-abcd-ef1234567890</string>
 </resources>

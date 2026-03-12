@@ -1,5 +1,6 @@
 package com.smartmuseum.wallpaperapp.data.remote
 
+import kotlinx.collections.immutable.ImmutableList
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.Query
@@ -36,7 +37,7 @@ interface SourceSplashApi {
 
 // Data classes for responses
 data class PixabayResponse(
-    val hits: List<PixabayHit>
+    val hits: ImmutableList<PixabayHit>
 )
 
 data class PixabayHit(
@@ -47,7 +48,7 @@ data class PixabayHit(
 )
 
 data class PexelsResponse(
-    val photos: List<PexelsPhoto>
+    val photos: ImmutableList<PexelsPhoto>
 )
 
 data class PexelsPhoto(

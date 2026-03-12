@@ -346,6 +346,7 @@ fun MainApp(
                         onToggleTemperatureUnit = toggleTemperatureUnit,
                         onChooseManualLocation = onChooseManualLocation,
                         toggleUseLocation = toggleUseLocation,
+                        onSetLiveWallpaper = { triggerUpdate(true) },
                         onDismiss = { showTvSettings = false }
                     )
                 }

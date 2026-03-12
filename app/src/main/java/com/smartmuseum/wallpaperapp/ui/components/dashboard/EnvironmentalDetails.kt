@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.smartmuseum.wallpaperapp.R
 import com.smartmuseum.wallpaperapp.domain.model.AtmosImage
+import kotlinx.collections.immutable.toPersistentList
 
 @Composable
 fun EnvironmentalDetails(
@@ -62,7 +63,10 @@ fun EnvironmentalDetails(
 
             // Forecast Strip
             if (showForecast) {
-                ForecastStrip(forecasts = weather.hourlyForecast, isCelsius = isCelsius)
+                ForecastStrip(
+                    forecasts = weather.hourlyForecast.toPersistentList(),
+                    isCelsius = isCelsius
+                )
             }
 
             // Image Provider Insights

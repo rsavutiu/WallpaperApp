@@ -1,5 +1,8 @@
 package com.smartmuseum.wallpaperapp.domain.model
 
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.ImmutableMap
+import kotlinx.collections.immutable.toImmutableMap
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -11,9 +14,9 @@ data class AtmosImage(
     val locationName: String? = null, // E.g., "New York"
     val title: String? = null,
     val explanation: String? = null,
-    val metadata: Map<String, String> = emptyMap(),
+    val metadata: ImmutableMap<String, String> = emptyMap<String, String>().toImmutableMap(),
     val weather: WeatherData? = null,
-    val calendarEvents: List<CalendarEvent>? = null,
+    val calendarEvents: ImmutableList<CalendarEvent>? = null,
     val sunData: SunData? = null,
     val isCelsius: Boolean = true  // Temperature unit preference for widgets
 )
@@ -26,7 +29,7 @@ data class WeatherData(
     val isDay: Boolean,
     val humidity: Int,
     val precipitation: Double,
-    val hourlyForecast: List<HourlyForecast>,
+    val hourlyForecast: ImmutableList<HourlyForecast>,
     val snowfall: Double,
     val rain: Double,
     val showers: Double,

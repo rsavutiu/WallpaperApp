@@ -23,6 +23,19 @@
     <uses-feature
         android:name="android.hardware.touchscreen"
         android:required="false" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+        </intent>
+        <intent>
+            <action android:name="android.service.wallpaper.WallpaperService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SET_WALLPAPER" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="true"
         android:name=".AtmosApplication"
@@ -59,6 +72,11 @@
                 android:name="android.service.wallpaper"
                 android:resource="@xml/atmos_wallpaper_info" />
         </service>
+
+        <activity
+            android:name=".ui.wallpaper.WallpaperPreviewActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -128,6 +146,38 @@
         <service
             android:name=".widget.ForecastWidgetService"
             android:permission="android.permission.BIND_REMOTEVIEWS" />
+
+        <!-- Projectivy Wallpaper Provider Plugin -->
+        <service
+            android:name=".projectivy.ProjectivyWallpaperProviderService"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="Atmos Weather"
+            tools:ignore="ExportedService">
+
+            <intent-filter>
+                <action android:name="tv.projectivy.plugin.WALLPAPER_PROVIDER" />
+            </intent-filter>
+
+            <meta-data
+                android:name="apiVersion"
+                android:value="1" />
+            <meta-data
+                android:name="uuid"
+                android:value="@string/projectivy_plugin_uuid" />
+            <meta-data
+                android:name="name"
+                android:value="Atmos Weather" />
+            <meta-data
+                android:name="settingsActivity"
+                android:value=".MainActivity" />
+            <meta-data
+                android:name="itemsCacheDurationMillis"
+                android:value="900000" />
+            <meta-data
+                android:name="updateMode"
+                android:value="1" />
+        </service>
 
     </application>
 

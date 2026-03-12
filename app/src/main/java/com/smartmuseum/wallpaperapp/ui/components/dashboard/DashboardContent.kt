@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.smartmuseum.wallpaperapp.domain.model.AtmosImage
+import kotlinx.collections.immutable.toPersistentList
 
 @Composable
 fun DashboardContent(
@@ -31,7 +32,7 @@ fun DashboardContent(
     ) {
         // Agenda Section
         if (isCalendarEnabled && !atmosImage?.calendarEvents.isNullOrEmpty()) {
-            AgendaList(events = atmosImage?.calendarEvents)
+            AgendaList(events = atmosImage.calendarEvents.toPersistentList())
             Spacer(modifier = Modifier.height(32.dp))
         }
 

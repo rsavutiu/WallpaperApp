@@ -6,6 +6,7 @@ import android.widget.RemoteViews
 import android.widget.RemoteViewsService
 import com.smartmuseum.wallpaperapp.R
 import com.smartmuseum.wallpaperapp.domain.model.HourlyForecast
+import kotlinx.collections.immutable.toPersistentList
 import kotlin.math.roundToInt
 
 class ForecastWidgetService : RemoteViewsService() {
@@ -36,7 +37,7 @@ class ForecastRemoteViewsFactory(
         // In a real app, you would fetch this from a repository or database
         // For now, we use the same synchronous data provider
         val weatherData = dataProvider.getWeatherData()
-        hourlyForecasts = weatherData?.weather?.hourlyForecast ?: emptyList()
+        hourlyForecasts = weatherData?.weather?.hourlyForecast?.toPersistentList() ?: emptyList()
         isCelsius = dataProvider.isCelsius()
     }
 

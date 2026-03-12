@@ -7,6 +7,8 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentMapOf
 import javax.inject.Singleton
 
 class DebugSampleDataProvider : SampleDataProvider {
@@ -19,7 +21,7 @@ class DebugSampleDataProvider : SampleDataProvider {
             locationName = "Bucegi Mountains, Romania",
             title = "Mountain Peak",
             explanation = "Dog sitting on mountain peak with slight snow",
-            metadata = mapOf(),
+            metadata = persistentMapOf(),
             weather = WeatherData(
                 currentTemp = 0.1,
                 condition = "Snowing",
@@ -27,7 +29,7 @@ class DebugSampleDataProvider : SampleDataProvider {
                 isDay = true,
                 humidity = 80,
                 precipitation = 0.5,
-                hourlyForecast = listOf(),
+                hourlyForecast = persistentListOf(),
                 snowfall = 0.5,
                 rain = 0.0,
                 showers = 0.0,
@@ -35,7 +37,7 @@ class DebugSampleDataProvider : SampleDataProvider {
                 sunrise = 0,
                 sunset = 0
             ),
-            calendarEvents = listOf()
+            calendarEvents = persistentListOf()
         )
     }
 }

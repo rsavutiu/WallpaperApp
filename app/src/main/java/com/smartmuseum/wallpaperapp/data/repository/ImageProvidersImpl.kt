@@ -8,6 +8,7 @@ import com.smartmuseum.wallpaperapp.data.remote.SourceSplashApi
 import com.smartmuseum.wallpaperapp.data.remote.UnsplashApi
 import com.smartmuseum.wallpaperapp.domain.model.AtmosImage
 import com.smartmuseum.wallpaperapp.domain.repository.ImageProvider
+import kotlinx.collections.immutable.persistentMapOf
 import javax.inject.Inject
 
 class UnsplashImageProvider @Inject constructor(
@@ -24,7 +25,7 @@ class UnsplashImageProvider @Inject constructor(
             blurHash = response.blur_hash,
             attribution = "Unsplash / ${response.user.name}",
             title = response.description ?: response.alt_description,
-            metadata = mapOf("type" to "unsplash")
+            metadata = persistentMapOf("type" to "unsplash")
         ))
     } catch (e: Exception) {
         Result.failure(e)
@@ -44,7 +45,7 @@ class UnsplashImageProvider @Inject constructor(
                 blurHash = response.blur_hash,
                 attribution = "Unsplash / ${response.user.name}",
                 title = response.description ?: response.alt_description,
-                metadata = mapOf("type" to "unsplash")
+                metadata = persistentMapOf("type" to "unsplash")
             )
         }
         Result.success(images)
@@ -66,7 +67,7 @@ class NasaImageProvider @Inject constructor(
             attribution = response.copyright ?: "NASA/JPL",
             title = response.title,
             explanation = response.explanation,
-            metadata = mapOf("type" to "nasa")
+            metadata = persistentMapOf("type" to "nasa")
         ))
     } catch (e: Exception) {
         Result.failure(e)
@@ -86,7 +87,7 @@ class NasaImageProvider @Inject constructor(
             attribution = response.copyright ?: "NASA/JPL",
             title = response.title,
             explanation = response.explanation,
-            metadata = mapOf("type" to "nasa")
+            metadata = persistentMapOf("type" to "nasa")
         )
         Result.success(listOf(image))
     } catch (e: Exception) {
@@ -108,7 +109,7 @@ class PixabayImageProvider @Inject constructor(
             blurHash = null,
             attribution = "Pixabay / ${hit.user}",
             title = hit.tags,
-            metadata = mapOf("type" to "pixabay")
+            metadata = persistentMapOf("type" to "pixabay")
         ))
     } catch (e: Exception) {
         Result.failure(e)
@@ -132,7 +133,7 @@ class PixabayImageProvider @Inject constructor(
                 blurHash = null,
                 attribution = "Pixabay / ${hit.user}",
                 title = hit.tags,
-                metadata = mapOf("type" to "pixabay")
+                metadata = persistentMapOf("type" to "pixabay")
             )
         }
         Result.success(images)
@@ -155,7 +156,7 @@ class PexelsImageProvider @Inject constructor(
             blurHash = null,
             attribution = "Pexels / ${photo.photographer}",
             title = photo.alt,
-            metadata = mapOf("type" to "pexels")
+            metadata = persistentMapOf("type" to "pexels")
         ))
     } catch (e: Exception) {
         Result.failure(e)
@@ -179,7 +180,7 @@ class PexelsImageProvider @Inject constructor(
                 blurHash = null,
                 attribution = "Pexels / ${photo.photographer}",
                 title = photo.alt,
-                metadata = mapOf("type" to "pexels")
+                metadata = persistentMapOf("type" to "pexels")
             )
         }
         Result.success(images)
@@ -205,7 +206,7 @@ class SourceSplashImageProvider @Inject constructor(
             blurHash = null,
             attribution = "SourceSplash (Unsplash Random)",
             title = finalQuery,
-            metadata = mapOf("type" to "sourcesplash")
+            metadata = persistentMapOf("type" to "sourcesplash")
         ))
     } catch (e: Exception) {
         Result.failure(e)
@@ -231,7 +232,7 @@ class SourceSplashImageProvider @Inject constructor(
                         blurHash = null,
                         attribution = "SourceSplash (Unsplash Random)",
                         title = finalQuery,
-                        metadata = mapOf("type" to "sourcesplash")
+                        metadata = persistentMapOf("type" to "sourcesplash")
                     )
                 )
             } catch (_: Exception) {

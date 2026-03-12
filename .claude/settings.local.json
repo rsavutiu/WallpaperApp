@@ -4,7 +4,8 @@
       "Bash(./gradlew assembleDebug:*)",
       "Bash(./gradlew compileDebugKotlin:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "WebFetch(domain:github.com)"
     ]
   }
 }

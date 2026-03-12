@@ -16,8 +16,8 @@ android {
         applicationId = "com.smartmuseum.wallpaperapp"
         minSdk = 24
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.4"
+        versionCode = 5
+        versionName = "0.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -69,6 +69,7 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+        aidl = true
     }
 }
 
@@ -88,6 +89,8 @@ dependencies {
     // Hilt
     implementation(libs.hilt.android)
     implementation(libs.androidx.constraintlayout)
+    implementation(libs.androidx.compose.runtime)
+    implementation(libs.immutable.collections)
     ksp(libs.hilt.compiler)
     implementation(libs.hilt.navigation.compose)
 

@@ -38,6 +38,7 @@ import com.smartmuseum.wallpaperapp.domain.usecase.LocationResult
 import com.smartmuseum.wallpaperapp.domain.usecase.UpdateWallpaperUseCase
 import com.smartmuseum.wallpaperapp.worker.WallpaperWorker
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -480,7 +481,7 @@ class MainViewModel @Inject constructor(
                 calendarRepository.getTodaysEvents()
             } else null
 
-            val updatedImage = currentAtmosImage.copy(calendarEvents = events)
+            val updatedImage = currentAtmosImage.copy(calendarEvents = events?.toPersistentList())
 
             _uiState.update {
                 it.copy(
@@ -597,7 +598,7 @@ class MainViewModel @Inject constructor(
                                 precipitationProb = weather.hourly.precipitation_probability[index],
                                 weatherCode = weather.hourly.weather_code[index]
                             )
-                        }.take(12),
+                        }.take(12).toPersistentList(),
                         snowfall = 0.0,
                         rain = 0.0,
                         showers = 0.0,
@@ -617,7 +618,7 @@ class MainViewModel @Inject constructor(
 
                 val finalImage = atmosImage.copy(
                     weather = weatherData,
-                    calendarEvents = calendarEvents,
+                    calendarEvents = calendarEvents?.toPersistentList(),
                     locationName = locationName
                 )
 

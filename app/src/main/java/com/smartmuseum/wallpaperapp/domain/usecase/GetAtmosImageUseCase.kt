@@ -14,6 +14,7 @@ import com.smartmuseum.wallpaperapp.domain.model.AtmosImage
 import com.smartmuseum.wallpaperapp.domain.repository.CalendarRepository
 import com.smartmuseum.wallpaperapp.domain.repository.UserPreferencesRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
@@ -30,6 +31,7 @@ class GetAtmosImageUseCase @Inject constructor(
     private val getWeatherUseCase: GetWeatherUseCase,
     private val getLocationNameUseCase: GetLocationNameUseCase,
     private val getImageQueryUseCase: GetImageQueryUseCase,
+    private val gson: Gson,
     @param:ApplicationContext private val context: Context
 ) {
     suspend operator fun invoke(
@@ -63,14 +65,14 @@ class GetAtmosImageUseCase @Inject constructor(
                 try {
                     Log.i(TAG, "Using cached image")
                     val json = metadataFile.readText()
-                    val cachedImage = Gson().fromJson(json, AtmosImage::class.java)
+                    val cachedImage = gson.fromJson(json, AtmosImage::class.java)
                     if (cachedImage != null) {
                         Log.i(TAG, "Using cached image SUCCESS")
 
                         val newImage = cachedImage.copy(
                             weather = weatherData,
                             locationName = locationName,
-                            calendarEvents = events
+                            calendarEvents = events?.toPersistentList()
                         )
                         return Result.success(value = newImage)
                     }
@@ -117,7 +119,7 @@ class GetAtmosImageUseCase @Inject constructor(
                 atmosImage.copy(
                     locationName = locationName,
                     weather = weatherData,
-                    calendarEvents = events
+                    calendarEvents = events?.toPersistentList()
                 )
             )
         } catch (e: Exception) {

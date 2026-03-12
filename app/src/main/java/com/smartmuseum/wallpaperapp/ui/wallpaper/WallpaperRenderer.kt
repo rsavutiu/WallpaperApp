@@ -20,6 +20,7 @@ import com.smartmuseum.wallpaperapp.BuildConfig
 import com.smartmuseum.wallpaperapp.R
 import com.smartmuseum.wallpaperapp.domain.model.AtmosImage
 import com.smartmuseum.wallpaperapp.domain.model.HourlyForecast
+import kotlinx.collections.immutable.toPersistentList
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -227,7 +228,7 @@ class WallpaperRenderer(private val context: Context) {
                     ((currentXOffset - 0.5f) * (width * 0.3f)) - (gyroOffsetX * 0.4f)
                 drawHourlyStrip(
                     canvas,
-                    weather.hourlyForecast,
+                    weather.hourlyForecast.toPersistentList(),
                     shiftedMargin - forecastParallaxShift,
                     currentY,
                     width - margin * 2,

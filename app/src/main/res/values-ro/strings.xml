@@ -46,8 +46,8 @@
     <string name="hours">%1$d ore</string>
     <string name="minutes">%1$d minute</string>
     <string name="atmos_wallpaper_updates">Actualizări de fundal Atmos</string>
-    <string name="updating_weather">Se actualizează condițiile meteo...</string>
-    <string name="run">RUN</string>
+    <string name="updating_weather">Se actualizează condițiile meteo…</string>
+    <string name="run">APLICĂ</string>
     <string name="dynamic_wallpaper_desc">Cu fiecare reîmprospătare a vremii, de asemenea, schimbă imaginea de fundal într-o imagine aleatorie inspirată de vreme de la un furnizor</string>
     <string name="calendar_sync_desc">Sincronizează Google Calendar și îl arată pe tapet</string>
     <string name="refresh_period_desc">Perioada dintre sincronizările prognozei meteo</string>
@@ -64,7 +64,7 @@
     <string name="manual_location_prompt">Nu am putut obține locația dvs. automată. Vă rugăm să introduceți numele orașului dvs.:</string>
     <string name="location_example">de ex. Londra, Marea Britanie</string>
     <string name="cancel">Anula</string>
-    <string name="set">SET</string>
+    <string name="set">SETEAZĂ</string>
     <string name="manual_location">Localizare manuală</string>
     <string name="manual_location_desc">Ignorați locația actuală cu un anumit oraș</string>
     <string name="show_temperature">Arată temperatura</string>
@@ -91,6 +91,8 @@
     <string name="all_day">Toată ziua</string>
     <string name="manual_location_desc_tv">Ignorați locația automată cu un anumit oraș</string>
     <string name="precise_sun_transitions_desc_tv">Utilizați perioadele crepusculare pentru interogări de imagine de fundal</string>
+    <string name="set_live_wallpaper">Setează Live Wallpaper</string>
+    <string name="set_live_wallpaper_desc_tv">Aplicați Atmos ca tapet live al dispozitivului</string>
     <string name="debug_auto">Auto</string>
     <string name="debug_clear">Clar</string>
     <string name="debug_l_rain">L. Ploaie</string>
